@@ -14,6 +14,20 @@ The intended product workflow is:
 
 **Real-world Environment → 3D Environment Generation → Workplace Studio Editor → Interactive Simulation → Training Experience**
 
+```mermaid
+flowchart TB
+    A["Real-world environment"] --> B["Photographs or video"]
+    B --> C["3D environment generation"]
+    C --> D["Review and asset preparation"]
+    M["Existing licensed 3D models"] --> D
+    D --> E["Workplace Studio Editor"]
+    E --> F["Interactive simulation"]
+    F --> G["Desktop training"]
+    F --> H["VR training — target"]
+```
+
+*Figure 1. Intended product workflow. The diagram illustrates the target integration; it does not imply that capture-to-training generation or VR delivery is already complete. Existing 3D models enter through the same review and preparation stage.*
+
 Photographs and video provide one route into this workflow. Existing, appropriately licensed 3D models provide another and should remain usable independently of the reconstruction method. Both routes require content review and preparation before the environment is used for training.
 
 The platform is intended to accommodate different sectors and workplace layouts through reusable environment and training concepts. Nursing orientation in a patient room is the initial pilot used to develop and evaluate these concepts. It does not define the full range of workplaces the product may eventually support.
@@ -63,6 +77,23 @@ These objectives do not commit the team to a particular reconstruction model, se
 
 ## 6. Product Scope
 
+```mermaid
+flowchart TB
+    subgraph C["Current foundation — bounded evidence"]
+        C1["Local GLB · areas and text hotspots<br/>Desktop exploration · local project saving"]
+    end
+    subgraph T["Graduation-project target"]
+        T1["Capture-to-editor integration · equipment activities<br/>Reviewed navigation · common desktop and VR content"]
+    end
+    subgraph X["Possible extensions — separate decisions"]
+        X1["Additional sector packages · advanced analytics<br/>Multi-user activities · generative assistance"]
+    end
+    C1 ~~~ T1
+    T1 ~~~ X1
+```
+
+*Figure 2. Three scope categories used in this document. These are status boundaries, not a timeline or a commitment to deliver the possible extensions.*
+
 ### 6.1 Current Capabilities
 
 The current product foundation is the Unity desktop application under `Assets/_Project/Desktop`. The capabilities below are supported by inspection of the identified source baseline and the repository's recorded desktop validation. Those records describe earlier checks in a specific environment; this document does not report a new Unity execution or complete acceptance test. [Desktop source and usage](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/1b6cde3934e660685bb85df6ce767c9890f6da7b/docs/DESKTOP_APP.md), [recorded validation](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/1b6cde3934e660685bb85df6ce767c9890f6da7b/docs/DESKTOP_VALIDATION_2026_11_14.md).
@@ -111,27 +142,62 @@ A representative target experience is:
 4. The learner performs the supported simulated actions and receives the feedback defined for the activity.
 5. The instructor reviews the activity outcome and can reopen the authored content for correction or reuse.
 
+```mermaid
+flowchart TB
+    A["Instructor: review a prepared environment"] --> B["Instructor: add information and an activity"]
+    B --> C["Learner: explore an agreed accessible route"]
+    C --> D["Learner: try the selected equipment action"]
+    D --> E["Review the outcome and feedback"]
+    E -. "Revise content when needed" .-> B
+```
+
+*Figure 3. Illustrative pilot learning loop. This shows the intended relationship between authoring and a learner attempt, rather than a screenshot or proof of a completed activity editor.*
+
 The proposed minimum end-to-end demonstration is a captured environment carried through preparation into the editor, at least one separately interactive equipment item, an instructor-authored activity, and a learner attempt. Ready-made models remain a supported alternative and a useful development baseline, but they do not by themselves demonstrate the photo/video generation objective.
 
 The pilot concerns introductory recognition and simulated interaction. It does not establish clinical competence, authorize independent operation of real medical equipment, or replace supervised clinical training.
 
 ## 8. Research and Technical Feasibility
 
-The team's LingBot-Map, COLMAP, and Gaussian Splatting work provides experimental evidence for parts of environment generation. It is separate from the implemented training application.
+### 8.1 A preliminary investigation
 
-Local LingBot inference and export were exercised on bounded video-frame sets. The comparison work examined how LingBot- and COLMAP-derived cameras affected Gaussian rendering under a common local training setup. Within the matched experiments, the COLMAP-camera runs produced stronger image-comparison scores. Further sampling and matching experiments improved the size of the largest connected camera model, while leaving gaps and unregistered views. These observations support continued investigation, rather than a general ranking of reconstruction methods. [Experiment ledger](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/technical/EXPERIMENTS.md).
+Could a short recording of an ordinary room provide a useful starting point for an editable training environment? The team's LingBot-Map, COLMAP, and Gaussian Splatting trials explored parts of this question. They should be read as a small feasibility investigation, with observations from particular recordings and settings, rather than a validated production pipeline or evidence of general method superiority.
 
-The limitations materially affect product feasibility:
+Local LingBot inference and export were exercised on bounded video-frame sets. The resulting point-cloud views made parts of the captured room recognizable, but recognizable appearance alone did not establish complete surfaces, accurate scale, or a space suitable for first-person training.
 
-- The experiments did not establish physical scale or camera accuracy against independent ground truth.
-- Camera estimation may have used images later reserved for rendering evaluation; this limits the independence of those comparisons.
-- Point clouds and Gaussian representations are not automatically editable meshes, collision surfaces, navigation geometry, or separately interactive equipment.
-- The research did not validate GLB conversion, an integrated Unity training workflow, stereo rendering, or real-headset performance.
-- Memory use, capture quality, missing surfaces, and manual preparation effort remain practical constraints. The shared research archive also omits private inputs and the complete local experiment environment.
+<img src="https://raw.githubusercontent.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/assets/approved/lingbot-overview-blurred.png" alt="Preliminary LingBot point-cloud overview of the recorded room; the real-photo reference thumbnail at the top right is blurred." width="680">
 
-The product should therefore accept reviewed environment outputs through a documented preparation boundary rather than depend on a named reconstruction model. A hybrid approach—reconstructed static surroundings with separately prepared equipment—is a candidate to evaluate, not a finalized implementation decision.
+*Figure 4. An exploratory LingBot viewer capture supplied by the team. The real-photo thumbnail at the top right is privacy-blurred; the reconstruction pixels and remaining interface are unchanged. This is a point-cloud inspection view, not a completed Workplace Studio environment. Colored markers indicate camera axes, not reconstructed equipment or surfaces.*
 
-Detailed methods, measurements, and limitations remain in the [research branch](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/tree/research/monocular-3d-reconstruction), [methods record](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/technical/METHODS.md), and [limitations record](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/technical/LIMITATIONS_AND_NEXT.md).
+### 8.2 Looking at another viewer state
+
+The second capture offers another way to inspect the partial reconstruction. Some structures remain visually identifiable, while missing or fragmented regions suggest that further inspection and preparation would be needed. The two images use different viewpoints and display states, so a visual difference between them should not be interpreted as a measured improvement.
+
+<img src="https://raw.githubusercontent.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/assets/approved/lingbot-viewer-second.png" alt="A second team-supplied LingBot point-cloud viewer capture showing a different view and display state, with Train Step 30 visible." width="680">
+
+*Figure 5. A second user-approved viewer capture, reproduced with its original image pixels. It is not a controlled before/after pair with Figure 4. The displayed “Train Step 30” does not independently show that all frames are visible together. The presence of an “Export GLB” control also does not demonstrate that an editable mesh or usable GLB was exported.*
+
+### 8.3 What the component trials suggest
+
+A separate comparison passed LingBot- and COLMAP-derived cameras to a common local Gaussian training setup. Within the matched experiments, the COLMAP-camera runs produced higher image-comparison scores. This suggests that camera recovery deserves attention in the tested workflow; it does not establish that one method will be preferable for every workplace, recording, or training configuration.
+
+Further sampling and matching experiments increased the largest connected COLMAP camera model, although gaps and unregistered views remained. No new Gaussian training was performed on that denser result. These observations motivate another bounded experiment rather than a claim that environment generation has been solved. The [experiment ledger](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/technical/EXPERIMENTS.md) retains the numerical results and comparison conditions.
+
+### 8.4 Open questions before training use
+
+The limitations materially affect how these preliminary observations can inform the product:
+
+- **Geometry and scale:** the trials did not establish physical scale or camera accuracy against independent ground truth. Recognizable appearance is not a measurement of surface completeness or real-world reachability.
+- **Comparison independence:** camera estimation may have used images later reserved for rendering evaluation, which limits how independently those scores can be interpreted.
+- **Representation and interaction:** point clouds and Gaussian representations are not automatically editable meshes, collision surfaces, navigation geometry, or separately interactive equipment.
+- **Application integration:** the work did not validate GLB conversion, an integrated Unity training workflow, stereo rendering, or real-headset performance.
+- **Practical preparation:** memory use, capture quality, missing surfaces, and manual correction remain issues to investigate. The shared archive omits private inputs and the complete local experiment environment.
+
+For Workplace Studio, a possible next direction is to review generated surroundings and prepare selected equipment separately, then test the resulting scene against a small authoring and navigation task. That hybrid route remains a candidate for evaluation. The product vision should continue to accept reviewed environment outputs without depending on a particular reconstruction algorithm or AI model.
+
+The two figures above are previously approved research screenshots, not newly generated experimental evidence. Additional full-room photographs, raw captures, camera data, and model weights are not included. The [image approval and provenance record](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/assets/approved/APPROVAL.json) identifies the exact published derivatives.
+
+Detailed methods and limitations remain in the [research branch](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/tree/research/monocular-3d-reconstruction), [methods record](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/technical/METHODS.md), and [limitations record](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/technical/LIMITATIONS_AND_NEXT.md).
 
 **Source consistency note.** The existing [Literature and Technology Review](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/wiki/Literature-and-Technology-Review) describes basic interactions for four nursing devices. That complete device implementation could not be substantiated in the examined desktop source baseline. This document retains those devices as pilot candidates and does not classify them as verified current capabilities. The appropriate next step is to identify and validate the corresponding implementation version before changing that classification.
 
