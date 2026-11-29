@@ -100,6 +100,8 @@ The current product foundation is the Unity desktop application under `Assets/_P
 
 The earlier React/TypeScript/Babylon.js prototype remains under `web-editor/`. It provides evidence of the project's shared-editor and annotation approach, but its browser storage and simplified walking behavior are distinct from the Unity implementation. Automatic transfer of browser records into the desktop application has not been established.
 
+A separate early generation prototype is documented in [Section 8.1](#81-early-scene-generation-prototype-by-mehmet-yiğit-inci), based on a team member's note and screenshots. Its reported scene-generation and export behavior is distinguished from the source-verified desktop baseline above.
+
 Current authoring is centered on areas, viewpoints, and textual information points. It must not be described as a completed equipment-behavior editor, multimedia lesson editor, or assessment system. The visual Piko mascot also does not establish a conversational or instructional AI capability.
 
 ### 6.2 Target Scope
@@ -153,7 +155,40 @@ The pilot concerns introductory recognition and simulated interaction. It does n
 
 ## 8. Research and Technical Feasibility
 
-### 8.1 A preliminary investigation
+### 8.1 Early scene-generation prototype by Mehmet Yiğit İnci
+
+Before the later reconstruction experiments, the team used an early scene-generation prototype developed by **Mehmet Yiğit İnci**. The account below draws on his supplied development note and the accompanying screenshots. It records a separate prototype contribution; it does not imply that its complete implementation or local application changes are present in the reviewed main-branch baseline.
+
+The prototype explored a practical question: could an instructor begin with a photograph, panorama, or short description and obtain a simplified scene that could be opened and refined in Workplace Studio? The note describes depth estimation with Depth Anything V2, object interpretation and hotspot suggestions with Qwen2.5-VL through Ollama, and a procedural low-poly modeling stage. A text-input path used a proposed object layout; optional image generation was also explored. These were alternative prototype input routes, not a commitment to a particular model or an expansion of the minimum graduation deliverable.
+
+Rather than recovering every visible surface, the prototype assembled simplified objects from supported categories. It reportedly exported a GLB together with a version-1 `project.json` containing areas, viewpoints, and information points. The supplied screenshots provide examples of a modeled room, the local generation interface, and cockpit views in the desktop application.
+
+<img src="images/early-prototype/room-preview.jpeg" alt="Team-supplied early prototype room preview with simplified furniture, shelves and the Piko mascot." width="680">
+
+*Figure 4. Early room-scene preview supplied by Mehmet Yiğit İnci. This illustrates the prototype's simplified visual representation, rather than a measured reconstruction of all surfaces or a validated training environment.*
+
+<img src="images/early-prototype/generation-interface.jpeg" alt="Local prototype interface with a room reference image, generation options and an unpopulated 3D preview panel." width="680">
+
+*Figure 5. The prototype's photograph-to-scene interface. The right-hand 3D preview is unpopulated in this capture; the screenshot documents the interface and input, not successful completion of that specific generation run.*
+
+<details>
+<summary>Additional prototype views: cockpit exploration and information points</summary>
+
+<img src="images/early-prototype/cockpit-first-person.jpeg" alt="Team-supplied first-person cockpit view with simplified geometry and the Piko mascot." width="680">
+
+*Figure 6. A supplied cockpit exploration view. It provides a visual example of the prototype work, without establishing functional controls, collision completeness, or a measured relationship to the reference cockpit.*
+
+<img src="images/early-prototype/cockpit-information-points.jpeg" alt="Workplace Studio cockpit screenshot with an area tree, numbered information markers and an open training-information panel." width="680">
+
+*Figure 7. A supplied desktop view showing the area tree, information markers, and a contextual information panel. This supports a limited illustration of the authoring/preview concept; it is not evidence of a full equipment-behavior or assessment system.*
+
+</details>
+
+The accompanying note reports local operation and short generation times on its developer's workstation. Those timings, network behavior, physical dimensions, export validation, and application fixes were not independently reproduced during this documentation update, so they are not adopted as product performance or deployment guarantees. The note also identifies important limitations: unseen regions are inferred, object categories can be misidentified, unsupported objects may become simple boxes, animations are absent, and newly generated scenes may require restarting the application.
+
+The contribution offers an initial example of the **generation → project package → instructor refinement** approach. Its generated information points should be understood as contextual annotations rather than proof of procedural equipment interaction. Before treating the entire workflow as a verified Current Capability, the team should identify the prototype source version, its dependencies and local application changes, and reproduce a saved-project import. The existing photo/video reconstruction objective remains in scope; the text-input route and the note's fine-tuning ideas remain exploratory rather than newly approved milestones.
+
+### 8.2 A preliminary investigation
 
 Could a short recording of an ordinary room provide a useful starting point for an editable training environment? The team's LingBot-Map, COLMAP, and Gaussian Splatting trials explored parts of this question. They should be read as a small feasibility investigation, with observations from particular recordings and settings, rather than a validated production pipeline or evidence of general method superiority.
 
@@ -161,23 +196,23 @@ Local LingBot inference and export were exercised on bounded video-frame sets. T
 
 <img src="https://raw.githubusercontent.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/assets/approved/lingbot-overview-blurred.png" alt="Preliminary LingBot point-cloud overview of the recorded room; the real-photo reference thumbnail at the top right is blurred." width="680">
 
-*Figure 4. An exploratory LingBot viewer capture supplied by the team. The real-photo thumbnail at the top right is privacy-blurred; the reconstruction pixels and remaining interface are unchanged. This is a point-cloud inspection view, not a completed Workplace Studio environment. Colored markers indicate camera axes, not reconstructed equipment or surfaces.*
+*Figure 8. An exploratory LingBot viewer capture supplied by the team. The real-photo thumbnail at the top right is privacy-blurred; the reconstruction pixels and remaining interface are unchanged. This is a point-cloud inspection view, not a completed Workplace Studio environment. Colored markers indicate camera axes, not reconstructed equipment or surfaces.*
 
-### 8.2 Looking at another viewer state
+### 8.3 Looking at another viewer state
 
 The second capture offers another way to inspect the partial reconstruction. Some structures remain visually identifiable, while missing or fragmented regions suggest that further inspection and preparation would be needed. The two images use different viewpoints and display states, so a visual difference between them should not be interpreted as a measured improvement.
 
 <img src="https://raw.githubusercontent.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/assets/approved/lingbot-viewer-second.png" alt="A second team-supplied LingBot point-cloud viewer capture showing a different view and display state, with Train Step 30 visible." width="680">
 
-*Figure 5. A second user-approved viewer capture, reproduced with its original image pixels. It is not a controlled before/after pair with Figure 4. The displayed “Train Step 30” does not independently show that all frames are visible together. The presence of an “Export GLB” control also does not demonstrate that an editable mesh or usable GLB was exported.*
+*Figure 9. A second user-approved viewer capture, reproduced with its original image pixels. It is not a controlled before/after pair with Figure 8. The displayed “Train Step 30” does not independently show that all frames are visible together. The presence of an “Export GLB” control also does not demonstrate that an editable mesh or usable GLB was exported.*
 
-### 8.3 What the component trials suggest
+### 8.4 What the component trials suggest
 
 A separate comparison passed LingBot- and COLMAP-derived cameras to a common local Gaussian training setup. Within the matched experiments, the COLMAP-camera runs produced higher image-comparison scores. This suggests that camera recovery deserves attention in the tested workflow; it does not establish that one method will be preferable for every workplace, recording, or training configuration.
 
 Further sampling and matching experiments increased the largest connected COLMAP camera model, although gaps and unregistered views remained. No new Gaussian training was performed on that denser result. These observations motivate another bounded experiment rather than a claim that environment generation has been solved. The [experiment ledger](https://github.com/CankayaUniversity/ceng-407-408-2026-2027-Interactive-VR-Simulation/blob/a2041ebca55b1577b54974bff3499b114f4c37d7/research/monocular-3d-reconstruction/technical/EXPERIMENTS.md) retains the numerical results and comparison conditions.
 
-### 8.4 Open questions before training use
+### 8.5 Open questions before training use
 
 The limitations materially affect how these preliminary observations can inform the product:
 
