@@ -78,18 +78,12 @@ These objectives do not commit the team to a particular reconstruction model, se
 ## 6. Product Scope
 
 ```mermaid
-flowchart TB
-    subgraph C["Current foundation — bounded evidence"]
-        C1["Local GLB · areas and text hotspots<br/>Desktop exploration · local project saving"]
-    end
-    subgraph T["Graduation-project target"]
-        T1["Capture-to-editor integration · equipment activities<br/>Reviewed navigation · common desktop and VR content"]
-    end
-    subgraph X["Possible extensions — separate decisions"]
-        X1["Additional sector packages · advanced analytics<br/>Multi-user activities · generative assistance"]
-    end
-    C1 ~~~ T1
-    T1 ~~~ X1
+flowchart LR
+    C["Current capabilities<br/>Local models and hotspots<br/>Desktop project files"]
+    T["Target scope<br/>Reconstruction integration<br/>Activities and VR"]
+    X["Possible extensions<br/>Sector packages and analytics<br/>Multi-user or generative help"]
+    C ~~~ T
+    T ~~~ X
 ```
 
 *Figure 2. Three scope categories used in this document. These are status boundaries, not a timeline or a commitment to deliver the possible extensions.*
@@ -144,10 +138,10 @@ A representative target experience is:
 
 ```mermaid
 flowchart TB
-    A["Instructor: review a prepared environment"] --> B["Instructor: add information and an activity"]
-    B --> C["Learner: explore an agreed accessible route"]
-    C --> D["Learner: try the selected equipment action"]
-    D --> E["Review the outcome and feedback"]
+    A["Instructor<br/>Review environment"] --> B["Instructor<br/>Author information and activity"]
+    B --> C["Learner<br/>Explore accessible route"]
+    C --> D["Learner<br/>Try equipment action"]
+    D --> E["Review outcome<br/>and feedback"]
     E -. "Revise content when needed" .-> B
 ```
 
