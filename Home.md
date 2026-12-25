@@ -31,6 +31,8 @@ This is the intended product workflow. Complete capture-to-training integration 
 | Product Vision & Scope | 29 November 2026 | [Product Vision & Scope](Product-Vision-and-Scope) |
 | Project Plan | 13 December 2026 | [Project Plan](Project-Plan) |
 | System Architecture & Design Decisions | 13 December 2026 | [System Architecture & Design Decisions](System-Architecture-and-Design-Decisions) |
+| Final Report | 25 December 2026 | [Final Report](Final-Report) |
+| Project Report Appendix | 25 December 2026 | [Project Report Appendix](Project-Report-Appendix) |
 
 The November reports are preserved as their original baselines. The December reports record subsequent implementation and research progress, including work not yet on the source repository's default branch.
 
